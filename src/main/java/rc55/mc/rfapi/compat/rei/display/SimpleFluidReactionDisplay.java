@@ -9,7 +9,6 @@ import me.shedaniel.rei.api.common.entry.EntryIngredient;
 import me.shedaniel.rei.api.common.util.EntryIngredients;
 import net.minecraft.nbt.NbtCompound;
 import rc55.mc.rfapi.compat.rei.ReiUtils;
-import rc55.mc.rfapi.compat.rei.category.SimpleFluidReactionCategory;
 import rc55.mc.rfapi.fluid.reaction.FluidReactionType;
 import rc55.mc.rfapi.fluid.reaction.SimpleFluidReaction;
 
@@ -19,6 +18,7 @@ import java.util.List;
 @FieldsAreNonnullByDefault
 @MethodsReturnNonnullByDefault
 public class SimpleFluidReactionDisplay extends BasicDisplay implements IFluidReactionDisplay {
+    public static final CategoryIdentifier<SimpleFluidReactionDisplay> ID = ReiUtils.categoryId(FluidReactionType.SIMPLE);
 
     private final EntryIngredient source, surroundingIngredient, verticalIngredient, result;
     private final float chance;
@@ -79,7 +79,7 @@ public class SimpleFluidReactionDisplay extends BasicDisplay implements IFluidRe
 
     @Override
     public CategoryIdentifier<?> getCategoryIdentifier() {
-        return SimpleFluidReactionCategory.ID;
+        return ID;
     }
 
     public EntryIngredient getSurroundingIngredient() {

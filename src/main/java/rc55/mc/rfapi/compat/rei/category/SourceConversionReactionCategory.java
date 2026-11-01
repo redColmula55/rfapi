@@ -6,6 +6,8 @@ import me.shedaniel.rei.api.client.gui.widgets.Widget;
 import me.shedaniel.rei.api.client.registry.display.DisplayCategory;
 import me.shedaniel.rei.api.common.category.CategoryIdentifier;
 import me.shedaniel.rei.api.common.util.EntryStacks;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
 import net.minecraft.item.Items;
 import net.minecraft.text.Text;
 import rc55.mc.rfapi.compat.rei.ReiUtils;
@@ -14,12 +16,11 @@ import rc55.mc.rfapi.fluid.reaction.FluidReactionType;
 
 import java.util.List;
 
+@Environment(EnvType.CLIENT)
 public class SourceConversionReactionCategory implements DisplayCategory<SourceConversionReactionDisplay> {
-    public static final CategoryIdentifier<SourceConversionReactionDisplay> ID = ReiUtils.categoryId(FluidReactionType.SOURCE_CONVERSION);
-
     @Override
     public CategoryIdentifier<? extends SourceConversionReactionDisplay> getCategoryIdentifier() {
-        return ID;
+        return SourceConversionReactionDisplay.ID;
     }
 
     @Override

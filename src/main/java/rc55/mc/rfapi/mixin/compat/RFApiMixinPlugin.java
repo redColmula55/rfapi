@@ -23,6 +23,8 @@ public final class RFApiMixinPlugin implements IMixinConfigPlugin {
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if (mixinClassName.equals(FluidRendererMixin.class.getName())) {
             return CompatUtil.hasSodium();
+        } else if (CompatUtil.shouldDismissMixin(targetClassName, mixinClassName)) {
+            return false;
         }
         return true;
     }

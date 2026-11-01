@@ -6,6 +6,8 @@ import me.shedaniel.rei.api.client.gui.widgets.Widget;
 import me.shedaniel.rei.api.client.registry.display.DisplayCategory;
 import me.shedaniel.rei.api.common.category.CategoryIdentifier;
 import me.shedaniel.rei.api.common.util.EntryStacks;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
 import net.minecraft.item.Items;
 import net.minecraft.text.Text;
 import rc55.mc.rfapi.compat.rei.ReiUtils;
@@ -14,12 +16,11 @@ import rc55.mc.rfapi.fluid.reaction.FluidReactionType;
 
 import java.util.List;
 
+@Environment(EnvType.CLIENT)
 public class InfectionReactionCategory implements DisplayCategory<InfectionReactionDisplay> {
-    public static final CategoryIdentifier<InfectionReactionDisplay> ID = ReiUtils.categoryId(FluidReactionType.INFECTION);
-
     @Override
     public CategoryIdentifier<? extends InfectionReactionDisplay> getCategoryIdentifier() {
-        return ID;
+        return InfectionReactionDisplay.ID;
     }
 
     @Override

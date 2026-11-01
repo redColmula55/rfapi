@@ -8,7 +8,6 @@ import me.shedaniel.rei.api.common.display.basic.BasicDisplay;
 import me.shedaniel.rei.api.common.entry.EntryIngredient;
 import net.minecraft.nbt.NbtCompound;
 import rc55.mc.rfapi.compat.rei.ReiUtils;
-import rc55.mc.rfapi.compat.rei.category.InfectionReactionCategory;
 import rc55.mc.rfapi.fluid.reaction.FluidReactionType;
 import rc55.mc.rfapi.fluid.reaction.InfectionReaction;
 
@@ -18,6 +17,8 @@ import java.util.List;
 @FieldsAreNonnullByDefault
 @MethodsReturnNonnullByDefault
 public class InfectionReactionDisplay extends BasicDisplay implements IFluidReactionDisplay {
+    public static final CategoryIdentifier<InfectionReactionDisplay> ID = ReiUtils.categoryId(FluidReactionType.INFECTION);
+
     private final EntryIngredient source, target;
     private final float chance;
 
@@ -71,7 +72,7 @@ public class InfectionReactionDisplay extends BasicDisplay implements IFluidReac
 
     @Override
     public CategoryIdentifier<?> getCategoryIdentifier() {
-        return InfectionReactionCategory.ID;
+        return ID;
     }
 
     public EntryIngredient getTarget() {
