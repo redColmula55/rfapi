@@ -69,9 +69,7 @@ public class SourceConversionReaction implements IFluidReaction<FluidReactionTyp
         // Make a mutable pos to prevent creating new objects
         BlockPos.Mutable pos = new BlockPos.Mutable().set(targetPos, Direction.DOWN);
         boolean bl = this.checkRandom(world)
-                // When source trying to trigger reaction, the target pos may be taken by the target fluid(usually when target flows faster)
-                // This case we still want the reaction to perform, so we make this dirty hack
-                && (world.getBlockState(targetPos).isAir() || this.ingredient.test(world.getFluidState(targetPos)))
+                && world.getBlockState(targetPos).isAir()
                 && world.getBlockState(pos).isSideSolidFullSquare(world, pos, Direction.UP);
         if (!bl) return false;
         // Mutable pos returns to targetPos

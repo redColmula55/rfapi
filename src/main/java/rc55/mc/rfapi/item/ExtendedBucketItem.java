@@ -10,6 +10,8 @@ import net.minecraft.fluid.FlowableFluid;
 import net.minecraft.fluid.Fluid;
 import net.minecraft.fluid.Fluids;
 import net.minecraft.item.*;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.NbtElement;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.sound.SoundCategory;
@@ -54,6 +56,8 @@ public class ExtendedBucketItem extends BucketItem {
      * Value： Map of fluid and their item with this type of bucket
      */
     public static final Map<BucketItem, Map<Fluid, BucketItem>> BUCKET_ITEM_MAP = new IdentityHashMap<>();
+
+    public static final String CUSTOM_FLUID_TAG_NAME = "Fluid";
 
     /**
      * Empty factor of this bucket
@@ -335,8 +339,13 @@ public class ExtendedBucketItem extends BucketItem {
     }
 
     public Fluid getFluid(ItemStack stack) {
-        if (stack.getOrCreateNbt().contains("Fluid")) {
-            return FluidRegistry.get(stack.getOrCreateNbt().getString("Fluid"));
+        NbtCompound nbt = stack.getNbt();
+        if (nbt != null) {
+            if (nbt.contains(CUSTOM_FLUID_TAG_NAME, NbtElement.STRING_TYPE)) {
+                return FluidRegistry.get(nbt.getString(CUSTOM_FLUID_TAG_NAME));
+            } else if (nbt.contains(CUSTOM_FLUID_TAG_NAME, NbtElement.INT_TYPE)) {
+                return FluidRegistry.get(nbt.getInt(CUSTOM_FLUID_TAG_NAME));
+            }
         }
         return this.getFluid();
     }

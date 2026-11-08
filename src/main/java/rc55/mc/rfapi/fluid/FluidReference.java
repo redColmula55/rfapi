@@ -2,6 +2,7 @@ package rc55.mc.rfapi.fluid;
 
 import com.google.common.collect.Interner;
 import com.google.common.collect.Interners;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.piston.PistonBehavior;
@@ -9,11 +10,11 @@ import net.minecraft.fluid.*;
 import net.minecraft.registry.Registries;
 import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.text.MutableText;
-import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import rc55.mc.rfapi.data.ITranslatable;
 
 import java.util.function.Function;
 
@@ -22,7 +23,7 @@ import java.util.function.Function;
  * This will hold it's still, flowing, block factor
  * @param <T> Class type of the fluid
  */
-public class FluidReference<T extends FlowableFluid> {
+public class FluidReference<T extends FlowableFluid> implements ITranslatable {
     private static final Interner<FluidReference<?>> INTERNER = Interners.newWeakInterner();
 
     private final Identifier stillId, flowId, blockId;
@@ -30,6 +31,7 @@ public class FluidReference<T extends FlowableFluid> {
     private Block block;
     private final FluidSettings settings;
 
+    @ApiStatus.Internal
     public FluidReference(Identifier stillId, Identifier flowId, Identifier blockId, Function<FluidReference<T>, FluidSettings.Builder> settingsProvider) {
         this.stillId = stillId;
         this.flowId = flowId;
@@ -101,12 +103,22 @@ public class FluidReference<T extends FlowableFluid> {
         return blockId;
     }
 
+    /**
+     * Gets the translation key for fluid this reference held
+     * @return Translation key, as block form
+     * @apiNote May not be accurate for non vanilla/RFAPI fluids. Consider {@link #getName()} or {@link FluidHelper#getTranslationKey(Fluid)} for these.
+     */
+    @Override
     public String getTranslationKey() {
         return this.getBlock().getTranslationKey();
     }
 
+    /**
+     * Gets the localized name from Fabric API, more compatible
+     */
+    @Override
     public MutableText getName() {
-        return Text.translatable(this.getTranslationKey());
+        return this.getSettings().getName(FluidVariant.of(this.getFlowing())).copy();
     }
 
     public FluidSettings getSettings() {

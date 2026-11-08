@@ -166,9 +166,7 @@ public class FluidSettings implements FluidVariantAttributeHandler {
                 .pickUpSound(SoundEvents.ITEM_BUCKET_FILL_LAVA)
                 .pourSound(SoundEvents.ITEM_BUCKET_EMPTY_LAVA)
                 .particle(ParticleTypes.DRIPPING_LAVA)
-                .flowSpeed(world -> world.getDimension().ultrawarm() ? 4 : 2)
-                .levelDecreasePerBlock(world -> world.getDimension().ultrawarm() ? 1 : 2)
-                .tickRate(world -> world.getDimension().ultrawarm() ? 10 : 30)
+                .lavaFlowability()
                 .infiniteWhen(world -> world.getGameRules().getBoolean(GameRules.LAVA_SOURCE_CONVERSION));
     }
 
@@ -346,7 +344,7 @@ public class FluidSettings implements FluidVariantAttributeHandler {
         private EntityMovementType movementType = EntityMovementType.AIR;
 
         protected Builder() {
-            this.flowSpeed(4).tickRate(5).levelDecreasePerBlock(1).luminance(0);
+            this.waterFlowability().luminance(0);
             this.pickUpSound(SoundEvents.ITEM_BUCKET_FILL).pourSound(SoundEvents.ITEM_BUCKET_EMPTY);
         }
 
@@ -426,6 +424,31 @@ public class FluidSettings implements FluidVariantAttributeHandler {
 
         public Builder levelDecreasePerBlock(int i) {
             return this.levelDecreasePerBlock(w -> i);
+        }
+
+        /**
+         * Sets the fluid to flow like vanilla water
+         */
+        public Builder waterFlowability() {
+            return this.flowSpeed(4).levelDecreasePerBlock(1).tickRate(5);
+        }
+
+        /**
+         * Sets the fluid to flow like vanilla lava, slower in normal dims and faster in ultrawarm dims(e.g. vanilla Nether)
+         * @see #overworldLavaFlowability() Making fluids flows like lava in overworld
+         */
+        public Builder lavaFlowability() {
+            return this.flowSpeed(world -> world.getDimension().ultrawarm() ? 4 : 2)
+                    .levelDecreasePerBlock(world -> world.getDimension().ultrawarm() ? 1 : 2)
+                    .tickRate(world -> world.getDimension().ultrawarm() ? 10 : 30);
+        }
+
+        /**
+         * Sets the fluid to flow slowly, like vanilla lava behavior in the Overworld
+         * @see #lavaFlowability() Normal lava behaviors
+         */
+        public Builder overworldLavaFlowability() {
+            return this.flowSpeed(2).levelDecreasePerBlock(2).tickRate(30);
         }
 
         /**

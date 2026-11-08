@@ -4,6 +4,8 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -15,6 +17,7 @@ import net.minecraft.fluid.FluidState;
 import net.minecraft.fluid.Fluids;
 import net.minecraft.registry.tag.TagKey;
 import net.minecraft.text.Text;
+import net.minecraft.util.Util;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.world.*;
@@ -246,18 +249,49 @@ public class FluidHelper {
         return fluid == null ? Blocks.AIR : fluid.getDefaultState().getBlockState().getBlock();
     }
 
+    /**
+     * Gets translation key for given fluid
+     * @param fluid The fluid
+     * @return The translation key, may not be accurate
+     * @apiNote This used similar logic from Fabric API,
+     * usually this gives you translation key for the block. If given fluid has no block, its still id will be used.
+     */
     public static String getTranslationKey(@Nullable Fluid fluid) {
-        return getBlockForFluid(fluid).getTranslationKey();
+        //return getBlockForFluid(fluid).getTranslationKey();
+        if (fluid == null) {
+            return Blocks.AIR.getTranslationKey();
+        }
+        Block block = getBlockForFluid(fluid);
+        if (block == Blocks.AIR) {
+            return Util.createTranslationKey("block", FluidRegistry.getId(trim(fluid)));
+        } else {
+            return block.getTranslationKey();
+        }
     }
 
+    /**
+     * @deprecated This may not be accurate. Use {@link FluidReference#getTranslationKey()}
+     * for datagen, {@link #getTranslationKey(Fluid)} for key.
+     */
+    @Deprecated
     public static String getTranslationKey(@Nullable FluidReference<?> fluid) {
         return fluid == null ? Blocks.AIR.getTranslationKey() : fluid.getTranslationKey();
     }
 
+    /**
+     * Gets the localized name for given fluid
+     * @param fluid The fluid
+     * @return Name for the fluid, from Fabric API
+     */
     public static Text getName(@Nullable Fluid fluid) {
-        return getBlockForFluid(fluid).getName();
+        //return getBlockForFluid(fluid).getName();
+        return fluid == null ? Blocks.AIR.getName() : FluidVariantAttributes.getName(FluidVariant.of(fluid));
     }
 
+    /**
+     * @deprecated For vanilla/RFAPI fluids, consider calling {@link FluidReference#getName()}, otherwise {@link #getName(Fluid)}
+     */
+    @Deprecated
     public static Text getName(@Nullable FluidReference<?> fluid) {
         return fluid == null ? Blocks.AIR.getName() : Text.translatable(getTranslationKey(fluid));
     }

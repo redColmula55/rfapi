@@ -125,8 +125,11 @@ public interface ByteBufSerializer<T> {
     }
 
     ByteBufSerializer<Boolean> BOOLEAN = direct(PacketByteBuf::readBoolean, PacketByteBuf::writeBoolean);
+    ByteBufSerializer<Byte> BYTE = direct(PacketByteBuf::readByte, (p, b) -> p.writeByte(b));
     ByteBufSerializer<Integer> INT = direct(PacketByteBuf::readVarInt, PacketByteBuf::writeVarInt);
+    ByteBufSerializer<Long> LONG = direct(PacketByteBuf::readVarLong, PacketByteBuf::writeVarLong);
     ByteBufSerializer<Float> FLOAT = direct(PacketByteBuf::readFloat, PacketByteBuf::writeFloat);
+    ByteBufSerializer<Double> DOUBLE = direct(PacketByteBuf::readDouble, PacketByteBuf::writeDouble);
     ByteBufSerializer<String> STRING = direct(PacketByteBuf::readString, PacketByteBuf::writeString);
     ByteBufSerializer<Identifier> IDENTIFIER = adapt(STRING, Identifier::new, Identifier::toString);
     ByteBufSerializer<Item> ITEM = byRegistry(Registries.ITEM);
@@ -135,6 +138,20 @@ public interface ByteBufSerializer<T> {
     ByteBufSerializer<Fluid> FLUID = byRegistry(Registries.FLUID);
 
     // ========== Custom serializer creator utils ==========
+
+    static <T> ByteBufSerializer<T> of(Function<? super T, ? extends PacketByteBuf> encoder, Function<? super PacketByteBuf, ? extends T> decoder) {
+        return new ByteBufSerializer<>() {
+            @Override
+            public PacketByteBuf toByteBuf(T obj) {
+                return encoder.apply(obj);
+            }
+
+            @Override
+            public T fromByteBuf(PacketByteBuf buf) {
+                return decoder.apply(buf);
+            }
+        };
+    }
 
     static <T, P1> ByteBufSerializer<T> create(
             Function<P1, T> builder,

@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.FluidBlock;
 import net.minecraft.entity.ai.pathing.PathNodeType;
+import net.minecraft.fluid.EmptyFluid;
 import net.minecraft.fluid.FlowableFluid;
 import net.minecraft.fluid.Fluid;
 import net.minecraft.registry.Registries;
@@ -11,6 +12,7 @@ import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
+import org.jetbrains.annotations.ApiStatus;
 
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -140,6 +142,16 @@ public final class FluidRegistry {
         });
 
         return reference;
+    }
+
+    @ApiStatus.Experimental
+    public static EmptyFluid registerUnplaceable(
+            Identifier id,
+            FluidSettings.Builder settings
+    ) {
+        EmptyFluid fluid = register(id, new EmptyFluid());
+        FluidSettings.register(fluid, settings.build());
+        return fluid;
     }
 
     private static <T extends Fluid> T register(Identifier id, T fluid) {
