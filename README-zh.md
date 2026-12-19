@@ -5,7 +5,7 @@
 ## 简介
 这是一个可以帮你简化在 Fabric 中创建流体的过程的mod。
 
-* Mod ID：reservoir-api
+* Mod ID：rfapi
 
 * 注意：本mod尚在beta阶段，可能遭遇bug和崩溃等不稳定现象。使用前请自行斟酌。
 

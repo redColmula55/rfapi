@@ -23,7 +23,7 @@ import java.util.function.Function;
  * This will hold it's still, flowing, block factor
  * @param <T> Class type of the fluid
  */
-public class FluidReference<T extends FlowableFluid> implements ITranslatable {
+public class FluidReference<T extends FlowableFluid> implements ITranslatable, IFluidConvertible {
     private static final Interner<FluidReference<?>> INTERNER = Interners.newWeakInterner();
 
     private final Identifier stillId, flowId, blockId;
@@ -75,6 +75,11 @@ public class FluidReference<T extends FlowableFluid> implements ITranslatable {
         this.flowing = flowing;
         this.block = block;
         INTERNER.intern(this);
+    }
+
+    @Override
+    public Fluid asFluid() {
+        return this.getStill();
     }
 
     @SuppressWarnings("unchecked")

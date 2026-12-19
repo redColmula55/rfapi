@@ -11,11 +11,10 @@ import net.minecraft.network.PacketByteBuf;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
+import org.jetbrains.annotations.Nullable;
 
-import java.util.Optional;
-import java.util.function.BiConsumer;
-import java.util.function.BiFunction;
-import java.util.function.Function;
+import java.util.*;
+import java.util.function.*;
 
 /**
  * A util interface for (de)serializing objects from/to {@link PacketByteBuf}
@@ -97,6 +96,54 @@ public interface ByteBufSerializer<T> {
 
     static <T> ByteBufSerializer<Optional<T>> optional(ByteBufSerializer<T> codec, T defaultVal) {
         return adapt(codec, Optional::of, op -> op.orElse(defaultVal));
+    }
+
+    static <T> ByteBufSerializer<T[]> arrayOf(ByteBufSerializer<T> codec, @Nullable IntFunction<T[]> arrayBuilder) {
+        return new ByteBufSerializer<>() {
+            @Override
+            public PacketByteBuf toByteBuf(T[] array) {
+                PacketByteBuf buf = PacketByteBufs.create();
+                buf.writeVarInt(array.length);
+                for (T obj : array) {
+                    write(obj, codec, buf);
+                }
+                return buf;
+            }
+
+            @Override
+            public T[] fromByteBuf(PacketByteBuf buf) {
+                int size = buf.readVarInt();
+                T[] arr = arrayBuilder == null ? (T[]) new Object[size] : arrayBuilder.apply(size);
+                for (int i = 0; i < size; i++) {
+                    arr[i] = read(codec, buf);
+                }
+                return arr;
+            }
+        };
+    }
+
+    static <T, C extends Collection<T>> ByteBufSerializer<C> collectionOf(ByteBufSerializer<T> codec, IntFunction<C> collectionBuilder, @Nullable UnaryOperator<C> adapter) {
+        return new ByteBufSerializer<>() {
+            @Override
+            public PacketByteBuf toByteBuf(C collection) {
+                PacketByteBuf buf = PacketByteBufs.create();
+                buf.writeVarInt(collection.size());
+                for (T obj : collection) {
+                    write(obj, codec, buf);
+                }
+                return buf;
+            }
+
+            @Override
+            public C fromByteBuf(PacketByteBuf buf) {
+                int size = buf.readVarInt();
+                C collection = collectionBuilder.apply(size);
+                for (int i = 0; i < size; i++) {
+                    collection.add(read(codec, buf));
+                }
+                return adapter == null ? collection : adapter.apply(collection);
+            }
+        };
     }
 
     static <T> ByteBufSerializer<T> direct(Function<? super PacketByteBuf, ? extends T> getter, BiConsumer<? super PacketByteBuf, ? super T> setter) {

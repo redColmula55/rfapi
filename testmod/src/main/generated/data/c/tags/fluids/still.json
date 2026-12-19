@@ -18,6 +18,7 @@
     "reservoir-testmod:brown_dye/still",
     "reservoir-testmod:green_dye/still",
     "reservoir-testmod:red_dye/still",
-    "reservoir-testmod:black_dye/still"
+    "reservoir-testmod:black_dye/still",
+    "reservoir-testmod:oil"
   ]
 }

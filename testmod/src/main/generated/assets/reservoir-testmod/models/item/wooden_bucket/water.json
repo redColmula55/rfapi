@@ -2,6 +2,6 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "reservoir-testmod:item/wooden_bucket",
-    "layer1": "reservoir-api:item/bucket_overlay"
+    "layer1": "rfapi:item/bucket_overlay"
   }
 }

@@ -29,8 +29,8 @@ import java.util.Objects;
 
 @MethodsReturnNonnullByDefault
 public class ReiUtils {
-    public static final Text STILL_RESULT_TEXT = Text.translatable("text.reservoir-api.rei.slot.still_result");
-    public static final Text FLOWING_RESULT_TEXT = Text.translatable("text.reservoir-api.rei.slot.flowing_result");
+    public static final Text STILL_RESULT_TEXT = Text.translatable("text.rfapi.rei.slot.still_result");
+    public static final Text FLOWING_RESULT_TEXT = Text.translatable("text.rfapi.rei.slot.flowing_result");
 
     public static EntryIngredient getEntryIngredient(StateIngredient ingredient) {
         if (ingredient == StateIngredient.EMPTY) return EntryIngredient.empty();
@@ -58,11 +58,11 @@ public class ReiUtils {
 
     public static Text getChanceDisplayText(float chance) {
         if (chance <= 0f) {
-            return Text.translatable("text.reservoir-api.rei.display.chance.never");
+            return Text.translatable("text.rfapi.rei.display.chance.never");
         } else if (chance >= 1f) {
-            return Text.translatable("text.reservoir-api.rei.display.chance.always");
+            return Text.translatable("text.rfapi.rei.display.chance.always");
         } else {
-            return Text.translatable("text.reservoir-api.rei.display.chance", "%.1f".formatted(chance * 100f));
+            return Text.translatable("text.rfapi.rei.display.chance", "%.1f".formatted(chance * 100f));
         }
     }
 
@@ -85,7 +85,7 @@ public class ReiUtils {
     }
 
     private static EntryStack<?> createInputStack(Fluid fluid) {
-        return entryStack(fluid, Text.translatable("text.reservoir-api.rei.slot.input"));
+        return entryStack(fluid, Text.translatable("text.rfapi.rei.slot.input"));
     }
 
     public static <D extends IFluidReactionDisplay> CategoryIdentifier<D> categoryId(FluidReactionType<?> type) {

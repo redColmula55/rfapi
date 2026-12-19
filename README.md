@@ -5,7 +5,7 @@ English | [简体中文](README-zh.md)
 ## Description
 This is a lib mod intends to make creating fluids in Fabric easier.
 
-* Mod ID: reservoir-api
+* Mod ID: rfapi
 * Old name: Fluid Lib
 
 * Note: This mod is still in beta and maybe unstable and buggy. Use under your own risk.

@@ -42,7 +42,9 @@ public interface IFluidReaction<T extends FluidReactionType<?>> {
         @Override
         public <P> DataResult<Pair<IFluidReaction<?>, P>> decode(DynamicOps<P> ops, P prefix) {
             return ops.get(prefix, "type")
-                    .flatMap(p -> FluidReactionType.REGISTRY.getCodec().parse(ops, p))
+                    // Dirty hack to accept old modid since we updated our modid to rfapi
+                    .flatMap(p -> Identifier.CODEC.parse(ops, p).map(id -> "reservoir-api".equals(id.getNamespace()) ? new Identifier(RFApiMain.MODID, id.getPath()) : id))
+                    .map(FluidReactionType.REGISTRY::get)
                     .flatMap(type -> type.codec().parse(ops, prefix))
                     .map(reaction -> Pair.of(reaction, prefix));
         }

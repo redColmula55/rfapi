@@ -7,6 +7,7 @@ import rc55.mc.rfapi.data.gen.internal.tag.RFApiBlockTagProvider;
 import rc55.mc.rfapi.data.gen.internal.tag.RFApiFluidTagProvider;
 import rc55.mc.rfapi.data.gen.internal.tag.RFApiItemTagProvider;
 
+@Deprecated(forRemoval = true)
 public class RFApiDataGenerator implements DataGeneratorEntrypoint {
 	@Override
 	public void onInitializeDataGenerator(FabricDataGenerator fabricDataGenerator) {

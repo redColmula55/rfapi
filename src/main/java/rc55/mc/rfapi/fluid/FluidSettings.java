@@ -609,7 +609,7 @@ public class FluidSettings implements FluidVariantAttributeHandler {
 
     /**
      * How entities move when in this fluid
-     * @see rc55.mc.rfapi.mixin.EntityMixin
+     * @see rc55.mc.rfapi.mixin.base.interaction.entity.EntityMixin
      */
     public enum EntityMovementType {
         /**
@@ -672,7 +672,7 @@ public class FluidSettings implements FluidVariantAttributeHandler {
 
         /**
          * If the custom fog render should be used
-         * Applied via {@linkplain rc55.mc.rfapi.mixin.client.BackgroundRendererMixin mixins}
+         * Applied via {@linkplain rc55.mc.rfapi.mixin.client.base.render.BackgroundRendererMixin mixins}
          */
         public boolean shouldRenderFog() {
             return this.fogType != FogType.NONE && this.fogColor != -1;

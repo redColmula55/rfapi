@@ -1,0 +1,32 @@
+{
+  "modmenu.nameTranslation.rfapi": "Reservoir Fluid API",
+  "modmenu.descriptionTranslation.rfapi": "This is a simple lib mod which makes creating/operating fluids in Fabric easier.",
+
+  "tooltip.rfapi.bucket.temperature": "Temperature: %sK (%s℃)",
+  "tooltip.rfapi.bucket.max_temperature": "Max Temperature: %sK (%s℃)",
+  "tooltip.rfapi.bucket.unlimited_max_temperature": "Max Temperature: Unlimited",
+
+  "item.minecraft.bucket.filled": "%s Bucket",
+
+  "text.autoconfig.rfapi.title": "Reservoir Fluid API Configs",
+  "text.autoconfig.rfapi.option.fluidUpdates": "Fluid Scheduled Ticks",
+  "text.autoconfig.rfapi.option.blockVanillaFluidReactions": "Disable Vanilla fluid reaction",
+  "text.autoconfig.rfapi.option.disableOpenWaterCheck": "Disable fishing open water check",
+  "text.autoconfig.rfapi.option.drawFluidBlockOutline": "Fluid block targetable",
+  "text.autoconfig.rfapi.option.clearLavaFog": "Clearer fog in Lava",
+  "text.autoconfig.rfapi.option.clearSnowFog": "Clearer fog in Powder Snow",
+  "text.autoconfig.rfapi.option.replaceVanillaFog": "Apply custom fog(if present) even in vanilla tags",
+
+  "fluid_reaction.minecraft.simple": "Fluid Reaction",
+  "fluid_reaction.minecraft.flowable": "Fluid Reaction",
+  "fluid_reaction.minecraft.flow_into": "Fluid Flow-in",
+  "fluid_reaction.rfapi.source_conversion": "Fluid Source Conversion",
+  "fluid_reaction.rfapi.infection": "Fluid Infection",
+
+  "text.rfapi.rei.display.chance": "Chance: %s%%",
+  "text.rfapi.rei.display.chance.never": "Chance: Never(0%%)",
+  "text.rfapi.rei.display.chance.always": "Chance: Always(100%%)",
+  "text.rfapi.rei.slot.input": "Input material, the result will appear here and replace this",
+  "text.rfapi.rei.slot.still_result": "Only when \"Input\" is still(fluid source)",
+  "text.rfapi.rei.slot.flowing_result": "Only when \"Input\" is flowing"
+}
