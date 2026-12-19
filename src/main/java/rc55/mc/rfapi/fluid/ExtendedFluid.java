@@ -17,7 +17,7 @@ import net.minecraft.util.shape.VoxelShape;
 import net.minecraft.util.shape.VoxelShapes;
 import net.minecraft.world.*;
 import org.jetbrains.annotations.Nullable;
-import rc55.mc.rfapi.mixin.FlowableFluidAccessor;
+import rc55.mc.rfapi.mixin.accessor.FlowableFluidAccessor;
 
 import java.util.Map;
 

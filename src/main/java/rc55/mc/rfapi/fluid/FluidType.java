@@ -10,6 +10,7 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.tag.TagKey;
 import net.minecraft.util.Identifier;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
@@ -17,8 +18,14 @@ import java.util.function.Predicate;
 
 /**
  * Represents a certain amount of fluid. This works similar to vanilla {@link ItemStack}
- * Use {@link #equals(Object)} to compare them, and use {@link #isOf(FluidType)} to only compare type of the fluid
+ * Use {@link #equals(Object)} to compare them, and use {@link #isOf(FluidType)} to only compare type of the fluid.
+ * @apiNote Experimental feature. Idk how to handle this for better compatibility
+ *          with Fabric's Fluid Transfer API and other mods. There are also planned
+ *          features for fluid storage & transfer utils but im not sure how these could've
+ *          been implemented, so for now this is only thing what you got for it.
+ *          Feel free to raise an issue or PR if you have any better idea.
  */
+@ApiStatus.Experimental
 public class FluidType implements Comparable<FluidType> {
     private final Fluid fluid;
     private int amount;

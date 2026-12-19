@@ -14,7 +14,7 @@ import rc55.mc.rfapi.fluid.reaction.FluidReactionType;
 import rc55.mc.rfapi.fluid.reaction.IFluidReaction;
 
 public class RFApiMain implements ModInitializer {
-	public static final String MODID = "reservoir-api";
+	public static final String MODID = "rfapi";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MODID);
 
     static final ConfigHolder<RFApiConfigs> CONFIG_HOLDER = AutoConfig.register(RFApiConfigs.class, GsonConfigSerializer::new);

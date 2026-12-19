@@ -18,6 +18,7 @@
     "reservoir-testmod:brown_dye/flowing",
     "reservoir-testmod:green_dye/flowing",
     "reservoir-testmod:red_dye/flowing",
-    "reservoir-testmod:black_dye/flowing"
+    "reservoir-testmod:black_dye/flowing",
+    "reservoir-testmod:flowing_oil"
   ]
 }

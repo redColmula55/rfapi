@@ -22,12 +22,12 @@ public class RFApiClient implements ClientModInitializer {
                 if (!tooltipContext.isAdvanced()) return;
                 if (ExtendedBucketItem.isEmpty(stack)) {
                     if (ExtendedBucketItem.getMaxTemperature(stack) >= 0) {
-                        displayTemperature(list::add, "tooltip.reservoir-api.bucket.max_temperature", ExtendedBucketItem.getMaxTemperature(stack));
+                        displayTemperature(list::add, "tooltip.rfapi.bucket.max_temperature", ExtendedBucketItem.getMaxTemperature(stack));
                     } else {
-                        list.add(Text.translatable("tooltip.reservoir-api.bucket.unlimited_max_temperature"));
+                        list.add(Text.translatable("tooltip.rfapi.bucket.unlimited_max_temperature"));
                     }
                 } else {
-                    displayTemperature(list::add, "tooltip.reservoir-api.bucket.temperature", FluidSettings.get(bucket.fluid).getTemperature());
+                    displayTemperature(list::add, "tooltip.rfapi.bucket.temperature", FluidSettings.get(bucket.fluid).getTemperature());
                 }
             }
         });

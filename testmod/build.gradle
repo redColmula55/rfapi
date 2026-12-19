@@ -1,3 +1,5 @@
+var modId = 'reservoir-testmod'
+
 loom {
     runs {
         testmodClient {
@@ -17,7 +19,8 @@ loom {
     fabricApi {
         configureDataGeneration {
             client = true
-            modId = 'reservoir-testmod'
+            // Nolonger required since RFAPI itself nolonger has datagen
+            //it.modId = modId
         }
     }
 }

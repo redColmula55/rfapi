@@ -1,11 +1,11 @@
 plugins {
-    id 'fabric-loom' version '1.10-SNAPSHOT'
+    id 'fabric-loom' version "${loom_version}"
     id 'maven-publish'
 }
 
 version = project.mod_version
 group = project.maven_group
-int java_version = Integer.parseInt(project.java_version)
+var java_version = Integer.parseInt(project.java_version)
 
 allprojects {
     apply {
@@ -65,12 +65,14 @@ allprojects {
     }
 
     processResources {
+        inputs.property "mod_id", project.mod_id
         inputs.property "mod_version", project.version
         inputs.property "minecraft_version", project.properties.minecraft_version
         inputs.property "java_version", project.java_version
 
         filesMatching("fabric.mod.json") {
             expand([
+                    "mod_id": inputs.properties.mod_id,
                     "mod_version": inputs.properties.mod_version,
                     "minecraft_version": inputs.properties.minecraft_version,
                     "java_version": inputs.properties.java_version
@@ -133,12 +135,5 @@ test {
 }
 
 loom {
-    accessWidenerPath = file("src/main/resources/reservoir-api.accesswidener")
-
-    fabricApi {
-        configureDataGeneration {
-            client = true
-            modId = 'reservoir-api'
-        }
-    }
+    accessWidenerPath = file("src/main/resources/${project.mod_id}.accesswidener")
 }

@@ -3,7 +3,6 @@ package rc55.mc.rfapi.fluid;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler;
-import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes;
 import net.minecraft.block.Block;
@@ -26,11 +25,12 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import rc55.mc.rfapi.RFApiConfigs;
+import rc55.mc.rfapi.client.ClientFluidHelper;
 import rc55.mc.rfapi.event.FluidReplacementEvent;
 import rc55.mc.rfapi.event.FluidScheduledTickEvent;
 import rc55.mc.rfapi.fluid.reaction.FluidReactionType;
 import rc55.mc.rfapi.fluid.reaction.IFluidReaction;
-import rc55.mc.rfapi.mixin.FlowableFluidAccessor;
+import rc55.mc.rfapi.mixin.accessor.FlowableFluidAccessor;
 
 import java.util.function.Predicate;
 
@@ -42,7 +42,7 @@ public class FluidHelper {
     /**
      * Calculates if a fluid can flow "into" another fluid(treat that fluid like air and flow through)
      * This handles {@link FluidReactionType#FLOW_INTO} logics so it needs to be hooked to vanilla fluids
-     * Here we extract it into a static method so we can perform the hook with {@linkplain rc55.mc.rfapi.mixin.FluidStateMixin#rfapi$hookCustomFlowIntoLogic(Fluid, FluidState, BlockView, BlockPos, Fluid, Direction) mixins}
+     * Here we extract it into a static method so we can perform the hook with {@linkplain rc55.mc.rfapi.mixin.base.interaction.fluid.FluidStateMixin#rfapi$hookCustomFlowIntoLogic(Fluid, FluidState, BlockView, BlockPos, Fluid, Direction) mixins}
      * @param self The fluid instance which tries to call this method
      * @param state Fluid state to flow into
      * @param world World instance
@@ -71,7 +71,7 @@ public class FluidHelper {
     /**
      * Calculates new fluid state while fluids tries to flow to another position
      * This also handles custom source conversion logics so it needs to be hooked to vanilla fluids
-     * Here we extract it into a static method so we can perform the hook with {@linkplain rc55.mc.rfapi.mixin.FlowableFluidMixin#rfapi$hookCustomSourceConversion(World, BlockPos, BlockState, CallbackInfoReturnable) mixins}
+     * Here we extract it into a static method so we can perform the hook with {@linkplain rc55.mc.rfapi.mixin.base.interaction.fluid.FlowableFluidMixin#rfapi$hookCustomSourceConversion(World, BlockPos, BlockState, CallbackInfoReturnable) mixins}
      * @param self The fluid instance which tries to call this method
      * @param world World instance
      * @param pos Pos to flow into
@@ -135,7 +135,7 @@ public class FluidHelper {
     /**
      * Called when the fluid receives a scheduled tick
      * This handles {@link FluidReactionType#INFECTION} logics so it needs to be hooked to vanilla fluids
-     * Here we extract it into a static method so we can perform the hook with {@linkplain rc55.mc.rfapi.mixin.FlowableFluidMixin#onScheduledTick(World, BlockPos, FluidState) mixins}
+     * Here we extract it into a static method so we can perform the hook with {@linkplain rc55.mc.rfapi.mixin.base.interaction.fluid.FlowableFluidMixin#onScheduledTick(World, BlockPos, FluidState) mixins}
      * @param self The fluid instance which tries to call this method
      * @param world World instance
      * @param pos Pos to update
@@ -296,18 +296,25 @@ public class FluidHelper {
         return fluid == null ? Blocks.AIR.getName() : Text.translatable(getTranslationKey(fluid));
     }
 
-    @Environment(EnvType.CLIENT)
-    public static int getRenderColor(FluidState state, @Nullable BlockRenderView world, @Nullable BlockPos pos) {
-        return getFluidRenderHandler(state.getFluid()).getFluidColor(world, pos, state);
+    public static int getColorFromSettings(IFluidConvertible fluid, @Nullable BlockRenderView world, @Nullable BlockPos pos) {
+        return fluid.asFluid().getSettings().getColor(world, pos);
     }
 
+    /**
+     * @deprecated May cause issue while on server.
+     *             Use {@link ClientFluidHelper#getRenderColor(FluidState, BlockRenderView, BlockPos)}
+     *             or {@link #getColorFromSettings(IFluidConvertible, BlockRenderView, BlockPos)} instead.
+     */
+    @Deprecated(forRemoval = true)
+    @Environment(EnvType.CLIENT)
+    public static int getRenderColor(FluidState state, @Nullable BlockRenderView world, @Nullable BlockPos pos) {
+        return ClientFluidHelper.getRenderColor(state, world, pos);
+    }
+
+    /// @deprecated May cause issue while on server. Use {@link ClientFluidHelper#getFluidRenderHandler(Fluid)} instead
+    @Deprecated(forRemoval = true)
     @Environment(EnvType.CLIENT)
     public static FluidRenderHandler getFluidRenderHandler(Fluid fluid) {
-        FluidRenderHandler handler = FluidRenderHandlerRegistry.INSTANCE.get(fluid);
-        if (handler == null) {
-            handler = FluidRenderHandlerRegistry.INSTANCE.get(fluid.isIn(FluidTags.LAVA) ? Fluids.LAVA : Fluids.WATER);
-        }
-
-        return handler;
+        return ClientFluidHelper.getFluidRenderHandler(fluid);
     }
 }

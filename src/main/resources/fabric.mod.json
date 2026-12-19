@@ -1,6 +1,7 @@
 {
 	"schemaVersion": 1,
-	"id": "reservoir-api",
+	"id": "${mod_id}",
+    "provides": ["reservoir-api"],
 	"version": "${mod_version}+${minecraft_version}",
 	"name": "Reservoir Fluid API",
 	"description": "This is a lib mod which makes creating fluids in Fabric easier.",
@@ -13,7 +14,7 @@
 		"issues": "https://github.com/redColmula55/rfapi/issues"
 	},
 	"license": "LGPL-2.1 or later",
-	"icon": "assets/reservoir-api/icon.png",
+	"icon": "assets/${mod_id}/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
@@ -23,7 +24,6 @@
           "rc55.mc.rfapi.RFApiClient"
 		],
 		"fabric-datagen": [
-          "rc55.mc.rfapi.RFApiDataGenerator"
 		],
         "modmenu": [
           "rc55.mc.rfapi.RFApiModMenuImpl"
@@ -36,9 +36,9 @@
         ]
 	},
 	"mixins": [
-		"reservoir-api.mixins.json"
+		"rfapi.mixins.json"
 	],
-	"accessWidener": "reservoir-api.accesswidener",
+	"accessWidener": "rfapi.accesswidener",
 	"depends": {
 		"fabricloader": ">=0.15.0",
 		"minecraft": "~${minecraft_version}",
@@ -48,11 +48,16 @@
 	},
 	"custom": {
 		"loom:injected_interfaces": {
-          "net/minecraft/class_3611": ["rc55/mc/rfapi/fluid/IFluidWithSettings"],
-          "net/minecraft/class_1297": ["rc55/mc/rfapi/entity/IFluidCollidable"]
+          "net/minecraft/class_3611": ["rc55/mc/rfapi/fluid/IFluidWithSettings", "rc55/mc/rfapi/fluid/IFluidConvertible"],
+          "net/minecraft/class_1297": ["rc55/mc/rfapi/entity/IFluidCollidable"],
+          "net/minecraft/class_3610": ["rc55/mc/rfapi/fluid/IFluidConvertible"]
 		},
         "modmenu": {
             "badges": ["library"]
+        },
+        "lithium:options": {
+          "mixin.entity.collisions.fluid": false,
+          "entity.collisions.fluid": false
         }
 	}
 }

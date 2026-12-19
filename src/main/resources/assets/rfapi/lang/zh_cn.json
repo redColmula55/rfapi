@@ -1,0 +1,32 @@
+{
+  "modmenu.nameTranslation.rfapi": "水库",
+  "modmenu.descriptionTranslation.rfapi": "这是一个可以让开发者们在 Fabric 上更轻松的创建/操作流体的mod.",
+
+  "tooltip.rfapi.bucket.temperature": "温度: %sK (%s℃)",
+  "tooltip.rfapi.bucket.max_temperature": "最大温度: %sK (%s℃)",
+  "tooltip.rfapi.bucket.unlimited_max_temperature": "最大温度：无限制",
+
+  "item.minecraft.bucket.filled": "%s 桶",
+
+  "text.autoconfig.rfapi.title": "水库API 配置",
+  "text.autoconfig.rfapi.option.fluidUpdates": "流体计划刻",
+  "text.autoconfig.rfapi.option.blockVanillaFluidReactions": "禁用原版流体反应",
+  "text.autoconfig.rfapi.option.disableOpenWaterCheck": "禁用钓鱼开放水域检查",
+  "text.autoconfig.rfapi.option.drawFluidBlockOutline": "选中流体方块",
+  "text.autoconfig.rfapi.option.clearLavaFog": "清晰岩浆迷雾",
+  "text.autoconfig.rfapi.option.clearSnowFog": "清晰细雪迷雾",
+  "text.autoconfig.rfapi.option.replaceVanillaFog": "对原版标签应用自定义迷雾（若有）",
+
+  "fluid_reaction.minecraft.simple": "流体反应",
+  "fluid_reaction.minecraft.flowable": "流体反应",
+  "fluid_reaction.minecraft.flow_into": "流体流入反应",
+  "fluid_reaction.rfapi.source_conversion": "流体源头合并反应",
+  "fluid_reaction.rfapi.infection": "流体感染",
+
+  "text.rfapi.rei.display.chance": "几率： %s%%",
+  "text.rfapi.rei.display.chance.never": "几率：从不（0%%）",
+  "text.rfapi.rei.display.chance.always": "几率：必定（100%%）",
+  "text.rfapi.rei.slot.input": "输入材料。反应结果将在此处生成，并替换该位置的方块",
+  "text.rfapi.rei.slot.still_result": "当输入材料是静态的（源头）时生成",
+  "text.rfapi.rei.slot.flowing_result": "当输入材料是流动的（水流）时生成"
+}
